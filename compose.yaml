@@ -1,0 +1,18 @@
+services:
+  daytrack:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND:-127.0.0.1}:${PORT:-8080}:8000"
+    environment:
+      SIGNUP: ${SIGNUP:-1}
+      SIGNUP_CODE: ${SIGNUP_CODE:-}
+      DEMO: ${DEMO:-0}
+      TZ: ${TZ:-UTC}
+      TILE_URL: ${TILE_URL:-}
+      TILE_ATTRIBUTION: ${TILE_ATTRIBUTION:-}
+    volumes:
+      - data:/data
+
+volumes:
+  data:

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Daytrack Google sign-in",
+  "version": "1.0",
+  "description": "Connects your Google account to your own Daytrack server, so it can read the locations people share with you.",
+  "icons": {"192": "icon.png"},
+  "action": {"default_popup": "popup.html", "default_icon": "icon.png", "default_title": "Connect Google to Daytrack"},
+  "background": {"service_worker": "background.js", "scripts": ["background.js"]},
+  "permissions": ["activeTab", "cookies", "scripting", "storage"],
+  "host_permissions": ["https://accounts.google.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "google-sign-in@daytrack.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {"required": ["authenticationInfo"]}
+    },
+    "gecko_android": {"strict_min_version": "142.0"}
+  }
+}
